@@ -1,0 +1,21 @@
+package com.vbs.demo.repositories;
+
+import com.vbs.demo.models.User;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface UserRepo extends JpaRepository<User,Integer> {
+
+    User findByEmail(String value);
+
+    User findByUsername(String username);
+
+
+    List<User> findALlByRole(String customer, Sort sort);
+
+    List<User> findAllByUsernameContainingIgnoreCaseAndRole(String keyword, String customer);
+}
